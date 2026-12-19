@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verso</title>
+<meta name="description" content="Paste a link to an article in any language and read it here, in English.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%235E6E44' stroke-width='1.8'%3E%3Crect x='2.5' y='4.5' width='13' height='17' rx='3'/%3E%3Crect x='10.5' y='4.5' width='13' height='17' rx='3' fill='%23F6F3EB'/%3E%3Cpath d='M14 10.5h6M14 14h6M14 17.5h3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<script>try{var p=JSON.parse(localStorage.getItem('verso2.prefs')||'{}'),r=document.documentElement;if(p.theme&&p.theme!=='auto')r.dataset.mode=p.theme;if(p.font)r.dataset.font=p.font;if(p.width)r.dataset.width=p.width;if(p.size)r.style.setProperty('--fs',p.size+'px')}catch(e){}</script>
+<style>
+:root{--bg:#F6F3EB;--bg2:#EDE9DF;--card:#FCFAF5;--ink:#252522;--mut:#75736b;--faint:#a19e95;--acc:#5E6E44;--onacc:#F8F6EF;--accbg:rgba(94,110,68,.12);--line:rgba(37,37,34,.12);--err:#9B3F2B;--sh:0 1px 2px rgba(0,0,0,.04),0 14px 34px -18px rgba(37,37,34,.28);--disp:'Instrument Serif',Georgia,serif;--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--serif:Newsreader,Georgia,'Times New Roman',serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--read:var(--serif);--fs:19px;--rw:38rem;color-scheme:light}
+:root[data-mode=dark]{--bg:#1B1B19;--bg2:#252523;--card:#2A2A27;--ink:#ECE9E1;--mut:#a3a096;--faint:#77756d;--acc:#A8B888;--onacc:#1B1B19;--accbg:rgba(168,184,136,.15);--line:rgba(236,233,225,.11);--err:#E59D88;--sh:0 1px 2px rgba(0,0,0,.2),0 16px 36px -16px rgba(0,0,0,.7);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-mode=light]){--bg:#1B1B19;--bg2:#252523;--card:#2A2A27;--ink:#ECE9E1;--mut:#a3a096;--faint:#77756d;--acc:#A8B888;--onacc:#1B1B19;--accbg:rgba(168,184,136,.15);--line:rgba(236,233,225,.11);--err:#E59D88;--sh:0 1px 2px rgba(0,0,0,.2),0 16px 36px -16px rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-font=sans]{--read:var(--sans)}:root[data-width=narrow]{--rw:33rem}:root[data-width=wide]{--rw:46rem}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color .3s,color .3s}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+.ib{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:none;color:var(--ink);transition:background-color .2s,transform .15s}
+.ib:hover{background:var(--bg2)}.ib svg{width:20px;height:20px}.ib.sm{width:40px;height:40px;color:var(--mut)}.ib.sm svg{width:18px;height:18px}
+.ib[aria-pressed=true]{color:var(--acc)}.ib[aria-pressed=true] svg{fill:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:500 15px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:border-color .2s,transform .15s}
+.btn:hover{border-color:color-mix(in srgb,var(--ink) 28%,transparent)}.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:active,.ib:active{transform:scale(.97)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes shim{from{background-position:100% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="home">
+<div id="prog"></div>
+
+<style>
+#home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px clamp(12px,3vw,32px);padding-top:max(12px,env(safe-area-inset-top))}
+.brand{display:flex;align-items:center;gap:10px;font:400 28px/1 var(--disp);letter-spacing:-.01em;text-decoration:none}
+.brand svg{width:24px;height:24px;color:var(--acc)}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(28px,7vh,72px) clamp(18px,4vw,40px) 36px}
+.hero h1{margin:0;font:400 clamp(52px,9.4vw,112px)/.94 var(--disp);letter-spacing:-.028em}
+.hero h1 em{font-style:italic}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em}
+.w>span{display:inline-block;animation:rise 1s cubic-bezier(.2,.9,.2,1) both}
+@keyframes rise{from{transform:translateY(108%) rotate(5deg)}}
+.bar{width:100%;max-width:720px;margin-top:clamp(32px,6vh,52px);display:flex;align-items:center;gap:6px;padding:7px 7px 7px 20px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);transition:border-color .25s,box-shadow .25s;animation:up .7s .35s both}
+.bar:focus-within{border-color:color-mix(in srgb,var(--acc) 60%,transparent);box-shadow:var(--sh),0 0 0 4px var(--accbg)}
+.bar.bad{border-color:var(--err)}
+#url{flex:1;height:56px;padding:0 4px;border:0;background:none;outline:none;font-size:18px;text-overflow:ellipsis}
+#url::placeholder{color:var(--faint)}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 26px;border:0;border-radius:12px;background:var(--acc);color:var(--onacc);font-weight:600;font-size:16px;transition:filter .2s,transform .15s}
+.go:hover{filter:brightness(1.07)}.go:active{transform:scale(.98)}.go svg{width:18px;height:18px}
+.err{margin:12px 0 0;color:var(--err);font-size:15px}.err:empty{display:none}
+.try{margin:18px 0 0;font-size:14px;color:var(--mut);animation:up .7s .5s both}
+.try a{margin:0 3px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s}
+.try a:hover{border-color:var(--acc)}
+.warn{max-width:30em;margin:10px 0 0;font-size:13px;color:var(--faint)}
+@media(max-width:600px){.bar{flex-wrap:wrap;padding:8px;border-radius:16px}#url{flex-basis:100%;height:52px;padding:0 12px;font-size:17px}.go{flex:1;height:52px}}
+.lib{width:100%;max-width:720px;margin:0 auto;padding:0 clamp(18px,4vw,40px) 28px;animation:up .6s .55s both}
+.lhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.tabs{display:flex;gap:2px}
+.tabs button,.link{min-height:40px;padding:0 11px;border:0;border-radius:10px;background:none;font-size:14px;color:var(--mut);transition:color .2s,background-color .2s}
+.tabs button[aria-selected=true]{background:var(--bg2);color:var(--ink)}
+.tabs i{margin-left:5px;font-size:12px;font-style:normal;opacity:.7}
+.link:hover{color:var(--ink)}.link.armed{color:var(--err)}
+#list{margin:0;padding:0;list-style:none}
+#list li{display:flex;align-items:center;gap:2px;border-top:1px solid var(--line);animation:up .3s both}
+.row{flex:1;display:block;padding:12px 4px;text-decoration:none}
+.row b{display:block;overflow:hidden;font-weight:500;font-size:16px;white-space:nowrap;text-overflow:ellipsis}
+.row small{display:block;overflow:hidden;font-size:13px;color:var(--mut);white-space:nowrap;text-overflow:ellipsis}
+.row:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#more{margin-top:4px}
+body.seen .w>span,body.seen .bar,body.seen .try,body.seen .lib,body.seen #list li{animation:none}
+.foot{padding:18px 20px calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--faint)}
+</style>
+<main id="home">
+  <nav class="top">
+    <a class="brand" href="./" id="brand"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="4.5" width="13" height="17" rx="3"/><rect x="10.5" y="4.5" width="13" height="17" rx="3" fill="var(--bg)"/><path d="M14 10.5h6M14 14h6M14 17.5h3.5"/></svg>Verso</a>
+    <span><button class="ib" id="keyBtn" data-pop="keyPop" aria-label="Jina Reader key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg></button>
+    <button class="ib" id="themeBtn" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" id="themeIcon"></svg></button></span>
+  </nav>
+  <section class="hero">
+    <h1><span class="w"><span>The</span></span> <span class="w"><span style="animation-delay:.06s">world,</span></span><br><em><span class="w"><span style="animation-delay:.14s">in</span></span> <span class="w"><span style="animation-delay:.2s">your</span></span> <span class="w"><span style="animation-delay:.26s">language.</span></span></em></h1>
+    <form class="bar" id="form" novalidate>
+      <label for="url" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Link to an article</label>
+      <input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a link to any article">
+      <button class="go" type="submit">Read<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="err" id="err" role="alert"></p>
+    <p class="try" id="try">Try <a href="?url=https%3A%2F%2Fja.wikipedia.org%2Fwiki%2F%E5%AF%BF%E5%8F%B8" data-u="https://ja.wikipedia.org/wiki/寿司">寿司</a> · <a href="?url=https%3A%2F%2Ffr.wikipedia.org%2Fwiki%2FTour_Eiffel" data-u="https://fr.wikipedia.org/wiki/Tour_Eiffel">Tour Eiffel</a> · <a href="?url=https%3A%2F%2Fes.wikipedia.org%2Fwiki%2FMachu_Picchu" data-u="https://es.wikipedia.org/wiki/Machu_Picchu">Machu Picchu</a></p>
+    <p class="warn" id="warn" hidden>Chrome or Edge on a computer translates best. In this browser Verso uses a free online translator with a small daily limit.</p>
+  </section>
+  <section class="lib" id="lib" hidden>
+    <div class="lhead">
+      <div class="tabs" role="tablist"><button role="tab" id="tRecent" data-t="recent">Recent</button><button role="tab" id="tSaved" data-t="saved">Saved<i id="nSaved"></i></button></div>
+      <button class="link" id="clear" type="button">Clear</button>
+    </div>
+    <ul id="list"></ul>
+    <button class="link" id="more" type="button" hidden></button>
+  </section>
+  <p class="foot">Pages are read by Jina Reader and translated in your browser.</p>
+</main>
+
+<style>
+#prog{position:fixed;top:0;left:0;z-index:30;width:0;height:2px;background:var(--acc)}
+.rbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:2px;padding:6px clamp(6px,2vw,18px);padding-top:max(6px,env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.rbar.hid{transform:translateY(-105%)}
+.rinfo{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 6px}
+#rHost{overflow:hidden;font-size:14px;color:var(--mut);white-space:nowrap;text-overflow:ellipsis}
+.chip{display:inline-flex;align-items:center;gap:7px;flex:none;max-width:100%;min-height:34px;padding:0 13px;border:0;border-radius:999px;background:var(--accbg);color:var(--acc);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.busy::before{content:"";flex:none;width:11px;height:11px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+.chip.bad{background:color-mix(in srgb,var(--err) 13%,transparent);color:var(--err)}
+.aa{font:500 17px/1 var(--serif)}
+@media(max-width:600px){#rHost{display:none}.rinfo{justify-content:flex-start}}
+.pop{position:fixed;z-index:25;width:min(340px,calc(100vw - 16px));padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);animation:up .18s both}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0}
+.prow>span{font-size:14px;color:var(--mut)}
+.seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--bg2)}
+.seg button{min-height:36px;padding:0 11px;border:0;border-radius:8px;background:none;font-size:14px;color:var(--mut);transition:background-color .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg [data-v=serif]{font-family:var(--serif);font-size:15px}
+.step{display:inline-flex;align-items:center;gap:4px}
+.step button{width:42px;height:36px;border:0;border-radius:9px;background:var(--bg2);font-weight:500}
+.step output{min-width:2.4em;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.keys{margin:6px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+@media (hover:none){.keys{display:none}}
+.menu{padding:6px}
+.menu a,.menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;font-size:15px;text-align:left;text-decoration:none}
+.menu a:hover,.menu button:hover{background:var(--bg2)}
+.menu svg{flex:none;width:18px;height:18px;color:var(--mut)}
+.pop label{display:grid;gap:8px;font-size:14px;color:var(--mut)}
+.pop select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;color:var(--ink)}
+.small{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.keyf label{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:500;color:var(--ink)}
+.keyf label span{font-weight:400;color:var(--faint)}
+.krow{display:flex;gap:8px;margin-top:10px}
+.krow input{flex:1;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;color:var(--ink);outline:none}
+.krow input:focus{border-color:var(--acc)}
+.keyf .small a{color:var(--ink)}
+.keyf .link{min-height:36px;margin-top:4px;padding:0}
+</style>
+<div id="reader" hidden>
+  <header class="rbar" id="rbar">
+    <button class="ib" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <div class="rinfo"><span id="rHost"></span><button class="chip" id="chip" data-pop="langPop" aria-label="Page language"></button></div>
+    <button class="ib" id="rSave" aria-pressed="false" aria-label="Save for later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6.5 4h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4V5a1 1 0 0 1 1-1Z"/></svg></button>
+    <button class="ib aa" id="rAa" data-pop="panel" aria-label="Reading settings">Aa</button>
+    <button class="ib" id="rMore" data-pop="menu" aria-label="More"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
+  </header>
+
+  <div class="pop" id="panel" hidden role="dialog" aria-label="Reading settings">
+    <div class="prow"><span>Show</span><div class="seg" data-k="view"><button data-v="en">English</button><button data-v="both">Both</button><button data-v="orig">Original</button></div></div>
+    <div class="prow"><span>Text size</span><div class="step"><button data-d="-1" aria-label="Smaller text">A−</button><output id="fsOut">19</output><button data-d="1" aria-label="Bigger text">A+</button></div></div>
+    <div class="prow"><span>Font</span><div class="seg" data-k="font"><button data-v="serif">Serif</button><button data-v="sans">Sans</button></div></div>
+    <div class="prow"><span>Width</span><div class="seg" data-k="width"><button data-v="narrow">Narrow</button><button data-v="normal">Normal</button><button data-v="wide">Wide</button></div></div>
+    <div class="prow"><span>Theme</span><div class="seg" data-k="theme"><button data-v="auto">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
+    <p class="keys">O switch view · + − text size · S save · Esc back</p>
+  </div>
+  <div class="pop menu" id="menu" hidden role="menu">
+    <button id="mCopy" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>Copy link to this page</button>
+    <a id="mOrig" role="menuitem" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>Open the original page</a>
+    <a id="mGoog" role="menuitem" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9h17M9 9v10.5"/></svg>Full page layout (Google)</a>
+    <button id="mKey" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg>Jina Reader key</button>
+  </div>
+  <div class="pop" id="langPop" hidden role="dialog" aria-label="Page language">
+    <label>This page is in<select id="langSel"></select></label>
+    <p class="small">Wrong guess? Pick the right language and Verso translates again.</p>
+  </div>
+
+<style>
+.art{max-width:calc(var(--rw) + 44px);margin:0 auto;padding:calc(96px + env(safe-area-inset-top)) 22px 120px}
+.kick{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 14px;font:500 13px/1.4 var(--sans);color:var(--mut)}
+#aTitle{margin:0;font:400 clamp(38px,6.4vw,64px)/1.03 var(--disp);letter-spacing:-.02em;text-wrap:balance}
+#aTitle .ob{margin-top:.55em;padding:0;border:0;font:italic 400 .4em/1.35 var(--read);letter-spacing:0}
+.sk{display:block;height:1em;margin:0 0 .7em;border-radius:6px;background:linear-gradient(90deg,var(--bg2) 30%,color-mix(in srgb,var(--bg2) 35%,var(--bg)) 50%,var(--bg2) 70%);background-size:200% 100%;animation:shim 1.3s linear infinite}
+#aTitle .sk{height:.82em;margin-bottom:.18em}
+.note{margin:28px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);font:400 15px/1.5 var(--sans);animation:up .3s both}
+.note b{display:block;margin-bottom:4px;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.body{margin-top:30px;font:400 var(--fs)/1.72 var(--read);-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty;overflow-wrap:break-word}
+.body>:first-child{margin-top:0}
+.body p{margin:0 0 1.05em}
+.body h2{margin:1.7em 0 .45em;font:400 1.6em/1.12 var(--disp);letter-spacing:-.01em}
+.body h3{margin:1.6em 0 .4em;font:600 1.02em/1.35 var(--sans)}
+.body h4{margin:1.4em 0 .3em;font:600 .92em/1.35 var(--sans);color:var(--mut)}
+.body a{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 60%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;transition:text-decoration-color .2s}
+.body a:hover{text-decoration-color:var(--acc)}
+.body ul,.body ol{margin:0 0 1.05em;padding-left:1.35em}
+.body li{margin:.3em 0}.body li>p{margin:0 0 .3em}.body li::marker{color:var(--mut)}
+.body blockquote{margin:1.6em 0;padding:0 0 0 1.1em;border-left:2px solid var(--acc);font-style:italic}
+.body figure{margin:1.9em 0}
+.body img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:12px;background:var(--bg2)}
+.body p img{margin:.6em auto}
+.body figcaption{margin-top:10px;font:400 14px/1.45 var(--sans);color:var(--mut);text-align:center}
+.body pre{margin:1.4em 0;padding:14px 16px;overflow-x:auto;border-radius:12px;background:var(--bg2);font:14px/1.6 var(--mono)}
+.body code{padding:.1em .35em;border-radius:5px;background:var(--bg2);font:.85em var(--mono)}
+.body pre code{padding:0;background:none;font-size:inherit}
+.body hr{height:1px;margin:2.4em 0;border:0;background:var(--line)}
+.tw{margin:1.4em 0;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.body table{width:100%;border-collapse:collapse;font:400 15px/1.45 var(--sans)}
+.body th,.body td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.body th{background:var(--bg2);font-weight:600}.body tr:last-child td{border-bottom:0}
+.leaf{transition:opacity .45s}.leaf.pending{opacity:.38}
+.ob{display:none}
+[data-v=both] .ob,.peek .ob{display:block;margin-top:.4em;padding-left:.85em;border-left:1px solid var(--line);font-size:.86em;font-style:normal;line-height:1.6;color:var(--mut);animation:up .25s both}
+[data-v=both] .body h2 .ob,.peek.leaf:is(h2,h3) .ob{font:400 .55em/1.5 var(--read)}
+[data-v=both] :is(figcaption,td,th) .ob,.peek:is(figcaption,td,th) .ob{padding:0;border:0}
+.body a.btn{text-decoration:none}
+[data-v=orig] .tx{display:none}
+[data-v=orig] .ob{display:inline;margin:0;padding:0;border:0;font:inherit;color:inherit;animation:none}
+[data-v=orig] #aTitle .ob{display:block;margin:0;font:inherit}
+.fail{font:400 17px/1.55 var(--sans);color:var(--mut)}
+.aend{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font:400 14px/1.55 var(--sans);color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:40;max-width:calc(100vw - 32px);padding:11px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:14px;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:opacity .25s,transform .25s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.art{padding-left:20px;padding-right:20px}.body{font-size:calc(var(--fs) - 1px)}}
+</style>
+  <article class="art" id="art">
+    <p class="kick" id="aKick"></p>
+    <h1 id="aTitle"></h1>
+    <div class="note" id="aNote" hidden></div>
+    <div class="body" id="aBody"></div>
+    <footer class="aend" id="aEnd" hidden>
+      <p id="aCredit" style="margin:0"></p>
+      <div class="acts"><button class="btn pri" id="eHome" type="button">Read something else</button><a class="btn" id="eOrig" target="_blank" rel="noopener noreferrer">Open the original ↗</a></div>
+    </footer>
+  </article>
+</div>
+<div class="pop" id="keyPop" hidden role="dialog" aria-label="Jina Reader key">
+  <form class="keyf" id="keyForm" novalidate>
+    <label for="keyIn">Jina Reader key <span>optional</span></label>
+    <div class="krow"><input id="keyIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key"><button class="btn pri" type="submit">Save</button></div>
+    <p class="small">Fixes “error 401” on some networks. Get a free key at <a href="https://jina.ai/reader" target="_blank" rel="noopener noreferrer">jina.ai/reader</a>. It’s saved only on this device.</p>
+    <button class="link" id="keyDel" type="button" hidden>Remove saved key</button>
+  </form>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id), D=document, root=D.documentElement;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).replace(/\s+/g,' ').trim();
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+
+const LANGS={ar:'Arabic',bg:'Bulgarian',cs:'Czech',da:'Danish',de:'German',el:'Greek',en:'English',es:'Spanish',fi:'Finnish',fr:'French',he:'Hebrew',hi:'Hindi',hu:'Hungarian',id:'Indonesian',it:'Italian',ja:'Japanese',ko:'Korean',nl:'Dutch',no:'Norwegian',pl:'Polish',pt:'Portuguese',ro:'Romanian',ru:'Russian',sv:'Swedish',th:'Thai',tr:'Turkish',uk:'Ukrainian',vi:'Vietnamese',zh:'Chinese','zh-Hant':'Chinese (Traditional)'};
+const lname=c=>LANGS[c]||String(c).toUpperCase();
+const SW=Object.fromEntries(Object.entries({
+  en:'the and of to in is that for with was on are it as this by be from have not',
+  fr:'le la les des et est une dans pour que qui sur pas avec ce sont au du elle il nous mais aux',
+  es:'el los las y que una por con para es del se su como más pero fue muy entre sus',
+  it:'il di che è un per non sono della del con gli nel alla anche più delle questo',
+  pt:'o os não um uma para com é do da em no na mais como foi dos das ao pelo',
+  de:'der die das und ist nicht mit sich des ein eine auf für den dem im von zu auch wird',
+  nl:'het een en van is dat niet op te zijn met voor ook aan wordt bij naar maar',
+  pl:'i w na z się nie to jest że do jak po od przez są dla oraz',
+  sv:'och att det som en är på för med av inte den har till om',
+  da:'og det er at en til på for med som ikke af har de den',
+  no:'og det er at en til på for med som ikke av har de den jeg',
+  tr:'ve bir bu da de için ile çok ne gibi olarak daha olan',
+  id:'yang dan di ini itu dengan untuk tidak dari ke dalam akan pada juga',
+  ro:'și de la în care cu pe nu este o un mai din sau fost',
+  cs:'a je v na se že to s z do jsou by jako ale pro',
+  fi:'ja on ei että se oli hän mutta kun ovat myös',
+  hu:'a az és hogy nem egy is de van meg csak'
+}).map(([k,v])=>[k,new Set(v.split(' '))]));
+const TLD={fr:'fr',de:'de',at:'de',jp:'ja',es:'es',mx:'es',ar:'es',cl:'es',it:'it',cn:'zh',tw:'zh-Hant',hk:'zh-Hant',kr:'ko',ru:'ru',br:'pt',pt:'pt',nl:'nl',se:'sv',no:'no',dk:'da',fi:'fi',pl:'pl',tr:'tr',ua:'uk',vn:'vi',th:'th',gr:'el',cz:'cs',hu:'hu',ro:'ro',bg:'bg',il:'he',id:'id'};
+
+const ICON={
+  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  mark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6.5 4h11a1 1 0 0 1 1 1v15l-6.5-4-6.5 4V5a1 1 0 0 1 1-1Z"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+};
+
+/* ---------- preferences ---------- */
+const prefs=Object.assign({size:19,font:'serif',width:'normal',theme:'auto',view:'en'},store.get('verso2.prefs',{}));
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>prefs.theme==='dark'||(prefs.theme==='auto'&&mq.matches);
+function applyPrefs(){
+  if(prefs.theme==='auto')delete root.dataset.mode;else root.dataset.mode=prefs.theme;
+  root.dataset.font=prefs.font;root.dataset.width=prefs.width;root.style.setProperty('--fs',prefs.size+'px');
+  $('reader').dataset.v=prefs.view;$('fsOut').textContent=prefs.size;
+  D.querySelectorAll('#panel .seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',prefs[s.dataset.k]===b.dataset.v)));
+  $('themeIcon').innerHTML=isDark()?ICON.sun:ICON.moon;
+  $('themeBtn').setAttribute('aria-label',isDark()?'Switch to light mode':'Switch to dark mode');
+}
+function setPref(k,v){prefs[k]=v;store.set('verso2.prefs',prefs);applyPrefs()}
+mq.addEventListener('change',applyPrefs);
+
+/* ---------- library ---------- */
+let lib=store.get('verso2.lib',[]);if(!Array.isArray(lib))lib=[];
+const saveLib=()=>store.set('verso2.lib',lib);
+function remember(u,patch,bump){
+  let it=lib.find(i=>i.u===u);
+  if(!it){it={u,t:Date.now()};lib.unshift(it)}
+  else if(bump){it.t=Date.now();lib=[it,...lib.filter(i=>i!==it)]}
+  Object.assign(it,patch||{});
+  let n=0;lib=lib.filter(i=>i.fav||n++<50);
+  saveLib();return it;
+}
+function ago(t){
+  const s=(Date.now()-t)/1e3;
+  if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<604800)return Math.floor(s/86400)+' d ago';
+  return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+}
+let tab='recent',showAll=false;
+function renderLib(){
+  if(!lib.length){$('lib').hidden=true;return}
+  $('lib').hidden=false;
+  const saved=lib.filter(i=>i.fav);
+  if(tab==='saved'&&!saved.length)tab='recent';
+  $('tSaved').hidden=!saved.length;$('nSaved').textContent=saved.length||'';
+  $('tRecent').setAttribute('aria-selected',tab==='recent');$('tSaved').setAttribute('aria-selected',tab==='saved');
+  const list=tab==='saved'?saved:lib, shown=showAll?list:list.slice(0,5);
+  $('list').innerHTML=shown.map(i=>{
+    const sub=[i.host||hostOf(i.u),i.src&&i.src!=='en'?lname(i.src):'',ago(i.t)].filter(Boolean).join(' · ');
+    return '<li data-u="'+esc(i.u)+'"><a class="row" href="?url='+encodeURIComponent(i.u)+'"><b>'+esc(i.title||i.host||i.u)+'</b><small>'+esc(sub)+'</small></a>'
+      +'<button class="ib sm star" type="button" aria-pressed="'+!!i.fav+'" aria-label="'+(i.fav?'Remove from saved':'Save')+'">'+ICON.mark+'</button>'
+      +'<button class="ib sm del" type="button" aria-label="Remove">'+ICON.x+'</button></li>';
+  }).join('');
+  $('more').hidden=list.length<=5;$('more').textContent=showAll?'Show less':'Show all '+list.length;
+  $('clear').hidden=tab!=='recent';
+}
+
+/* ---------- toast ---------- */
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2300)}
+async function copyText(s){
+  try{await navigator.clipboard.writeText(s);return true}catch(e){
+    try{const t=D.createElement('textarea');t.value=s;t.style.cssText='position:fixed;opacity:0';D.body.appendChild(t);t.select();const ok=D.execCommand('copy');t.remove();return ok}catch(e2){return false}
+  }
+}
+
+/* ---------- links ---------- */
+function parseInput(raw){
+  let s=String(raw||'').trim();
+  if(!s)return {e:'Paste a link to an article first.'};
+  if(/\s/.test(s)&&!/^[a-z]+:\/\//i.test(s))return {e:'That looks like text, not a link. Paste a web address like lemonde.fr/…'};
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(s)||/^[^:/]+:\d+/.test(s))s='https://'+s.replace(/^\/+/,'');
+  let u;try{u=new URL(s)}catch(e){return {e:'That doesn’t look like a web address.'}}
+  if(u.host===location.host&&u.searchParams.get('url'))return parseInput(u.searchParams.get('url'));
+  if(!/^https?:$/.test(u.protocol))return {e:'Only web links (http or https) can be read.'};
+  const h=u.hostname.toLowerCase();
+  if(h==='localhost'||/\.(local|localhost|internal|lan|home)$/.test(h)||/^\[|:/.test(h)||/^\d+(\.\d+){3}$/.test(h))return {e:'That’s a private address. Only public websites can be read.'};
+  if(!/\.[a-z0-9-]{2,}$/i.test(h))return {e:'That address looks incomplete. Include the ending, like .fr or .com.'};
+  u.hash='';return {u:u.href};
+}
+function googleUrl(href){
+  try{
+    const u=new URL(href),h=u.hostname,label=h.replace(/-/g,'--').replace(/\./g,'-');
+    const q='_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp';
+    if(u.protocol==='https:'&&!u.port&&!/(^|\.)xn--/.test(h)&&!h.split('.').some(l=>/^-|-$/.test(l))&&label.length<=63)
+      return 'https://'+label+'.translate.goog'+u.pathname+(u.search?u.search+'&':'?')+q;
+  }catch(e){}
+  return 'https://translate.google.com/translate?sl=auto&tl=en&hl=en&u='+encodeURIComponent(href);
+}
+
+/* ---------- markdown (Jina output) -> safe HTML ---------- */
+const RE={fence:/^\s{0,3}(`{3,}|~{3,})/,atx:/^\s{0,3}(#{1,6})\s+(.*?)(?:\s+#+)?\s*$/,setext:/^\s{0,3}(=+|-+)\s*$/,hr:/^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/,quote:/^\s{0,3}>/,list:/^(\s*)([-*+]|\d{1,9}[.)])(\s+|$)/,tsep:/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$|^\s*\|\s*:?-+:?\s*\|\s*$/};
+const lead=s=>s.match(/^\s*/)[0].length;
+const isStart=l=>RE.fence.test(l)||RE.atx.test(l)||RE.hr.test(l)||RE.quote.test(l)||RE.list.test(l);
+const isTable=(l,n)=>l.includes('|')&&n!==undefined&&n.includes('|')&&n.includes('-')&&RE.tsep.test(n);
+function md(src,base){return blocks(String(src).replace(/\r\n?/g,'\n').replace(/\t/g,'    ').split('\n'),base)}
+function blocks(L,base){
+  let i=0,out='',m;
+  while(i<L.length){
+    const l=L[i];
+    if(!l.trim()){i++;continue}
+    if((m=l.match(RE.fence))){
+      const f=m[1][0],n=m[1].length,end=new RegExp('^\\s{0,3}\\'+f+'{'+n+',}\\s*$'),buf=[];i++;
+      while(i<L.length&&!end.test(L[i]))buf.push(L[i++]);
+      i++;out+='<pre><code>'+esc(buf.join('\n'))+'</code></pre>';continue;
+    }
+    if((m=l.match(RE.atx))){out+=head(m[1].length,m[2],base);i++;continue}
+    if(RE.hr.test(l)){out+='<hr>';i++;continue}
+    if(RE.quote.test(l)){
+      const buf=[];
+      while(i<L.length&&L[i].trim()&&(RE.quote.test(L[i])||!isStart(L[i])))buf.push(L[i++].replace(/^\s{0,3}>\s?/,''));
+      out+='<blockquote>'+blocks(buf,base)+'</blockquote>';continue;
+    }
+    if(isTable(l,L[i+1])){
+      const cells=r=>{let s=r.trim();if(s.startsWith('|'))s=s.slice(1);if(s.endsWith('|'))s=s.slice(0,-1);return s.split('|').map(c=>c.trim())};
+      const hd=cells(l),rows=[];i+=2;
+      while(i<L.length&&L[i].trim()&&L[i].includes('|'))rows.push(cells(L[i++]));
+      out+='<div class="tw"><table><thead><tr>'+hd.map(c=>'<th>'+inline(c,base)+'</th>').join('')+'</tr></thead><tbody>'
+        +rows.map(r=>'<tr>'+r.map(c=>'<td>'+inline(c,base)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+      continue;
+    }
+    if((m=l.match(RE.list))){
+      const ind=m[1].length,ord=/\d/.test(m[2]),start=ord?parseInt(m[2],10):1,items=[];let cur=null,col=0;
+      while(i<L.length){
+        const x=L[i],mm=x.match(RE.list);
+        if(mm&&mm[1].length<=ind+1&&/\d/.test(mm[2])===ord){cur=[x.slice(mm[0].length)];col=mm[0].length;items.push(cur);i++;continue}
+        if(!x.trim()){
+          const nx=L[i+1],nm=nx&&nx.match(RE.list);
+          if(nx!==undefined&&nx.trim()&&(lead(nx)>ind||(nm&&nm[1].length<=ind+1&&/\d/.test(nm[2])===ord))){cur.push('');i++;continue}
+          break;
+        }
+        if(lead(x)>ind){cur.push(x.slice(Math.min(lead(x),col)));i++;continue}
+        if(!isStart(x)){cur.push(x.trim());i++;continue}
+        break;
+      }
+      out+=(ord?'<ol'+(start!==1?' start="'+start+'"':'')+'>':'<ul>')+items.map(it=>{
+        let h=blocks(it,base);const one=h.match(/^<p>([\s\S]*)<\/p>$/);
+        if(one&&!one[1].includes('<p>'))h=one[1];
+        return '<li>'+h+'</li>';
+      }).join('')+(ord?'</ol>':'</ul>');
+      continue;
+    }
+    const buf=[l];i++;
+    while(i<L.length&&L[i].trim()&&!isStart(L[i])&&!RE.setext.test(L[i])&&!isTable(L[i],L[i+1]))buf.push(L[i++]);
+    if(i<L.length&&RE.setext.test(L[i])&&L[i].trim()){out+=head(L[i].trim()[0]==='='?1:2,buf.join(' '),base);i++;continue}
+    out+=para(buf.map(s=>s.trim()).join(' '),base);
+  }
+  return out;
+}
+function head(lv,t,base){const n=lv<=2?2:lv===3?3:4;return '<h'+n+'>'+inline(t.trim(),base)+'</h'+n+'>'}
+const cleanAlt=a=>{a=a.replace(/^Image\s*\d*\s*:?\s*/i,'').trim();return a.length<4||/\.(jpe?g|png|gif|webp|svg)$/i.test(a)?'':a};
+function para(t,base){
+  const h=inline(t,base);
+  const rest=h.replace(/<a\b[^>]*>(\s*<img\b[^>]*>\s*)+<\/a>/g,'').replace(/<img\b[^>]*>/g,'').replace(/\s+/g,'');
+  if(!rest&&h.includes('<img'))return [...h.matchAll(/<img\b[^>]*>/g)].map(x=>{
+    const alt=(x[0].match(/alt="([^"]*)"/)||[])[1]||'',cap=cleanAlt(alt);
+    return '<figure>'+x[0]+(cap?'<figcaption>'+cap+'</figcaption>':'')+'</figure>';
+  }).join('');
+  return '<p>'+h+'</p>';
+}
+const INL=/(`+)([\s\S]*?[^`])\1(?!`)|!\[((?:\[[^\]]*\]|[^\]])*)\]\(\s*<?((?:[^()\s<>]|\([^()\s]*\))*)>?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)|\[((?:\[[^\]]*\]|[^\]])*)\]\(\s*<?((?:[^()\s<>]|\([^()\s]*\))*)>?(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)|\*\*(?=\S)([\s\S]*?\S)\*\*|__(?=\S)([\s\S]*?\S)__|\*(?=[^\s*])([\s\S]*?[^\s*])\*|(?<![\p{L}\p{N}_])_(?=[^\s_])([\s\S]*?[^\s_])_(?![\p{L}\p{N}_])|~~(?=\S)([\s\S]*?\S)~~|<(https?:\/\/[^>\s]+)>|\\([\\`*_{}\[\]()#+\-.!|>~])/gu;
+function safeUrl(h,base){if(!h)return null;try{const u=new URL(h,base);return /^https?:$/.test(u.protocol)?u.href:null}catch(e){return null}}
+function link(t,h,base){
+  const inner=inline(t,base),u=safeUrl(h,base);
+  if(!u)return inner;
+  if(u.split('#')[0]===String(base).split('#')[0])return inner;
+  if(/\.(png|jpe?g|gif|webp|svg|pdf|mp4|mp3|zip)(\?|$)/i.test(u))return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+inner+'</a>';
+  return '<a href="?url='+encodeURIComponent(u)+'" data-h="'+esc(u)+'">'+inner+'</a>';
+}
+function inline(s,base){
+  const re=new RegExp(INL.source,'gu');let out='',k=0,m;
+  const txt=x=>esc(x).replace(/\n/g,' ');
+  while((m=re.exec(s))){
+    if(m[0]===''){re.lastIndex++;continue}
+    out+=txt(s.slice(k,m.index));k=re.lastIndex;
+    if(m[1])out+='<code>'+esc(m[2].trim())+'</code>';
+    else if(m[4]!==undefined){const u=safeUrl(m[4],base);out+=u?'<img src="'+esc(u)+'" alt="'+esc(m[3])+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">':''}
+    else if(m[6]!==undefined)out+=link(m[5],m[6],base);
+    else if(m[7]||m[8])out+='<strong>'+inline(m[7]||m[8],base)+'</strong>';
+    else if(m[9]||m[10])out+='<em>'+inline(m[9]||m[10],base)+'</em>';
+    else if(m[11])out+='<del>'+inline(m[11],base)+'</del>';
+    else if(m[12])out+=link(m[12],m[12],base);
+    else if(m[13])out+=esc(m[13]);
+  }
+  return out+txt(s.slice(k));
+}
+function tidy(body,title){
+  body.querySelectorAll('p,li').forEach(e=>{if(!norm(e.textContent)&&!e.querySelector('img'))e.remove()});
+  body.querySelectorAll('ul,ol').forEach(e=>{if(!e.children.length)e.remove()});
+  const first=[...body.children].slice(0,3).find(e=>/^H[234]$/.test(e.tagName));
+  if(first&&norm(first.textContent).toLowerCase()===norm(title).toLowerCase())first.remove();
+  const kids=[...body.children],big=e=>e.tagName==='P'&&norm(e.textContent).length>80;
+  const fi=kids.findIndex(big),li=kids.length-1-[...kids].reverse().findIndex(big);
+  const linky=e=>{
+    if(!/^(UL|OL|P)$/.test(e.tagName))return false;
+    const all=norm(e.textContent).length,ln=[...e.querySelectorAll('a')].reduce((n,a)=>n+norm(a.textContent).length,0);
+    return all>0&&ln/all>(e.tagName==='P'?.9:.8)&&(e.tagName!=='P'||all<140);
+  };
+  if(fi>=0)kids.forEach((e,x)=>{if((x<fi||x>li)&&linky(e))e.remove()});
+}
+const LEAF='p,li,h1,h2,h3,h4,h5,h6,blockquote,figcaption,td,th,dt,dd';
+const leafList=b=>[...b.querySelectorAll(LEAF)].filter(el=>!el.querySelector(LEAF)&&!el.closest('pre')&&/\p{L}/u.test(el.textContent));
+const INLINE=/^(A|STRONG|EM|B|I|CODE|DEL|MARK|S|U)$/;
+
+/* ---------- language detection ---------- */
+let detector=null;
+function normLang(c){c=String(c).toLowerCase();if(c==='iw')return 'he';if(/^zh-(hant|tw|hk|mo)/.test(c))return 'zh-Hant';if(c.startsWith('zh'))return 'zh';if(c==='nb'||c==='nn')return 'no';return c.split('-')[0]}
+function guessLang(s,host){
+  const letters=(s.match(/\p{L}/gu)||[]).length||1,r=re=>(s.match(re)||[]).length/letters;
+  if(r(/[\u3040-\u30ff]/g)>.05)return 'ja';
+  if(r(/[\uac00-\ud7af]/g)>.15)return 'ko';
+  if(r(/[\u4e00-\u9fff]/g)>.15)return /\.(tw|hk|mo)$/.test(host)?'zh-Hant':'zh';
+  if(r(/[\u0400-\u04ff]/g)>.3)return /[іїєґ]/i.test(s)?'uk':/\.bg$/.test(host)?'bg':'ru';
+  if(r(/[\u0600-\u06ff]/g)>.3)return 'ar';
+  if(r(/[\u0590-\u05ff]/g)>.3)return 'he';
+  if(r(/[\u0e00-\u0e7f]/g)>.3)return 'th';
+  if(r(/[\u0370-\u03ff]/g)>.3)return 'el';
+  if(r(/[\u0900-\u097f]/g)>.3)return 'hi';
+  if(r(/[ơưđạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/gi)>.03)return 'vi';
+  const words=s.toLowerCase().match(/\p{L}+/gu)||[];let best='',score=0;
+  for(const [k,set] of Object.entries(SW)){let n=0;for(const w of words)if(set.has(w))n++;if(n>score){score=n;best=k}}
+  if(score>=3)return best;
+  return TLD[host.split('.').pop()]||'en';
+}
+const within=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no({timeout:true}),ms))]);
+async function detectLang(s,host){
+  if(self.LanguageDetector){
+    try{
+      if(await within(LanguageDetector.availability(),2500)==='available'){
+        detector=detector||await within(LanguageDetector.create(),3000);
+        const top=(await within(detector.detect(s),3000))[0];
+        if(top&&top.confidence>.6&&top.detectedLanguage!=='und')return normLang(top.detectedLanguage);
+      }
+    }catch(e){}
+  }
+  return guessLang(s,host);
+}
+
+/* ---------- translation engines ---------- */
+const engines={},tcache=new Map();
+const chromeCode=c=>c;
+const mmCode=c=>c==='zh'?'zh-CN':c==='zh-Hant'?'zh-TW':c;
+function chunks(s,max,bytes){
+  const enc=new TextEncoder(),size=x=>bytes?enc.encode(x).length:x.length;
+  if(size(s)<=max)return [s];
+  const out=[];let cur='';
+  for(let st of s.match(/[^.!?。！？]+[.!?。！？]*\s*/g)||[s]){
+    while(size(st)>max){
+      let cut=st.length;while(cut>1&&size(st.slice(0,cut))>max)cut=Math.floor(cut*.8);
+      const sp=st.lastIndexOf(' ',cut);if(sp>cut*.5)cut=sp;
+      if(cur.trim()){out.push(cur.trim());cur=''}
+      out.push(st.slice(0,cut).trim());st=st.slice(cut);
+    }
+    if(size(cur+st)>max){if(cur.trim())out.push(cur.trim());cur=st}else cur+=st;
+  }
+  if(cur.trim())out.push(cur.trim());
+  return out;
+}
+const decodeHTML=s=>new DOMParser().parseFromString('<!doctype html><body>'+s,'text/html').body.textContent;
+async function myMemory(x,src){
+  const out=[];
+  for(const c of chunks(x,450,true)){
+    const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(c)+'&langpair='+encodeURIComponent(mmCode(src)+'|en'));
+    let j={};try{j=await r.json()}catch(e){}
+    const t=(j.responseData&&j.responseData.translatedText)||'';
+    if(r.status===429||j.quotaFinished||/MYMEMORY WARNING|USED ALL AVAILABLE FREE/i.test(t))throw Object.assign(new Error('quota'),{quota:true});
+    if(!r.ok||+j.responseStatus>=400||!t)throw new Error(t||'Translation failed');
+    out.push(decodeHTML(t));
+  }
+  return out.join(' ');
+}
+async function getEngine(src){
+  if(engines[src])return engines[src];
+  if(self.Translator){
+    const sl=chromeCode(src);let a='unavailable';
+    try{a=await within(Translator.availability({sourceLanguage:sl,targetLanguage:'en'}),3000)}catch(e){}
+    if(a&&a!=='unavailable'){
+      if(a!=='available'&&navigator.userActivation&&!navigator.userActivation.isActive)return {kind:'tap'};
+      let last=Date.now(),tick;
+      const made=Translator.create({sourceLanguage:sl,targetLanguage:'en',monitor(m){m.addEventListener('downloadprogress',e=>{last=Date.now();if(cur&&cur.src===src)setChip('Getting '+lname(src)+' · '+Math.round(e.loaded*100)+'%','busy')})}});
+      const stuck=new Promise((_,no)=>{tick=setInterval(()=>{if(Date.now()-last>9000)no({timeout:true})},1000)});
+      try{
+        const tr=await Promise.race([made,stuck]);
+        return engines[src]={kind:'chrome',name:'Chrome, on this device',conc:1,t:x=>within(tr.translate(x),30000)};
+      }catch(e){if(e&&e.name==='NotAllowedError')return {kind:'tap'}}
+      finally{clearInterval(tick)}
+    }
+  }
+  return engines[src]={kind:'mm',name:'MyMemory, a free online translator',conc:3,t:x=>myMemory(x,src)};
+}
+function translateText(x,src,eng){
+  const k=eng.kind+'|'+src+'|'+x;
+  if(tcache.has(k))return tcache.get(k);
+  const p=(async()=>{
+    if(x.length<=1800)return String(await eng.t(x));
+    const out=[];for(const c of chunks(x,1500,false))out.push(String(await eng.t(c)));return out.join(' ');
+  })();
+  tcache.set(k,p);p.catch(()=>tcache.delete(k));
+  return p;
+}
+function rebuild(tr,parts){
+  const low=tr.toLowerCase(),rs=[];
+  for(const p of parts)for(const c of [p.t,p.o]){
+    if(!c)continue;const cl=c.toLowerCase();let from=0,idx;
+    while((idx=low.indexOf(cl,from))>-1&&rs.some(r=>idx<r.e&&idx+cl.length>r.s))from=idx+1;
+    if(idx>-1){rs.push({s:idx,e:idx+cl.length,x:p.x});break}
+  }
+  rs.sort((a,b)=>a.s-b.s);
+  const f=D.createDocumentFragment();let k=0;
+  for(const r of rs){f.append(tr.slice(k,r.s));const n=r.x.cloneNode(false);n.textContent=tr.slice(r.s,r.e);f.append(n);k=r.e}
+  f.append(tr.slice(k));
+  return f;
+}
+async function translateLeaf(el,src,eng){
+  const text=norm(el.textContent);if(!text)return;
+  const tr=await translateText(text,src,eng);
+  const parts=await Promise.all([...el.children].filter(x=>INLINE.test(x.tagName)).map(async x=>{
+    const o=norm(x.textContent);if(o.length<2)return null;
+    let t=o;
+    if(x.tagName!=='CODE'&&(eng.kind!=='mm'||x.tagName==='A')&&/\p{L}/u.test(o))t=o===text?tr:await translateText(o,src,eng).catch(()=>o);
+    return {x,o,t};
+  }));
+  const tx=D.createElement('span');tx.className='tx';
+  el.querySelectorAll('img').forEach(im=>tx.append(im.cloneNode()));
+  tx.append(rebuild(tr,parts.filter(Boolean)));
+  const ob=D.createElement('span');ob.className='ob';ob.lang=src;ob.append(...el.childNodes);
+  el.replaceChildren(tx,ob);el.classList.remove('pending');el.classList.add('done');
+}
+function resetLeaves(){
+  D.querySelectorAll('#art .leaf').forEach(el=>{const ob=el.querySelector(':scope>.ob');if(ob)el.replaceChildren(...ob.childNodes);el.classList.remove('done','pending','peek')});
+}
+async function runQueue(items,n,fn){let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<items.length)await fn(items[i++])}))}
+
+/* ---------- reader ---------- */
+let job=0,cur=null;
+const pageCache=new Map();
+function setChip(t,cls){const c=$('chip');c.textContent=t;c.className='chip'+(cls?' '+cls:'')}
+function note(html){const n=$('aNote');n.innerHTML=html;n.hidden=!html}
+const readMins=s=>Math.max(1,Math.round((s.split(/\s+/).length)/230+((s.match(/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/g)||[]).length)/500));
+function skeleton(){return [96,100,88,0,100,92,97,60,0,100,85].map(w=>w?'<span class="sk" style="width:'+w+'%"></span>':'<span style="display:block;height:1.2em"></span>').join('')}
+
+async function fetchPage(u){
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),45000);
+  let r;
+  const key=getKey(),headers={Accept:'application/json'};
+  if(key)headers.Authorization='Bearer '+key;
+  try{r=await fetch('https://r.jina.ai/'+u,{headers,signal:ctl.signal})}
+  catch(e){clearTimeout(to);throw {net:true,slow:e&&e.name==='AbortError'}}
+  clearTimeout(to);
+  let j=null;try{j=await r.json()}catch(e){}
+  if(r.status===429)throw {rate:true};
+  if(r.status===401||r.status===402)throw {auth:r.status,keyed:!!key};
+  if(!r.ok||!j||!j.data)throw {status:r.status};
+  const d=j.data;
+  if(/^(just a moment|attention required|access denied|403 forbidden)/i.test(d.title||''))throw {blocked:true};
+  return {title:norm(d.title||''),content:String(d.content||''),url:d.url||u,published:d.publishedTime||''};
+}
+function showFail(u,e){
+  const msg=e.auth===402?'Your Jina key has run out of free tokens. Add a new key to keep reading.'
+    :e.auth&&e.keyed?'Jina Reader didn’t accept your key. Check that you pasted the whole key, or add a new one.'
+    :e.auth?'Jina Reader is blocking keyless reading on this network (error 401). Add a free Jina key and Verso will try again.'
+    :e.rate?'You’ve opened a lot of pages in the last minute. Wait a moment, then try again.'
+    :e.net?(e.slow?'The page took too long to load.':'Verso couldn’t reach the reader service. Check your internet connection and try again.')
+    :e.blocked||e.status===403||e.status===451?'This site doesn’t let reading tools like Verso open its pages.'
+    :e.empty?'Verso couldn’t find an article on this page. It might need a login, or be mostly pictures or an app.'
+    :'This page couldn’t be read'+(e.status?' (error '+e.status+')':'')+'.';
+  setChip('Couldn’t read','bad');
+  const t=$('aTitle');t.classList.remove('leaf','done','pending');t.textContent='Couldn’t read this page';
+  note('');$('aEnd').hidden=true;
+  $('aBody').innerHTML='<p class="fail">'+esc(msg)+'</p><div class="acts"><button class="btn pri" id="fRetry" type="button">Try again</button><a class="btn" href="'+esc(googleUrl(u))+'" target="_blank" rel="noopener noreferrer">Full page layout (Google) ↗</a><a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Open the original ↗</a></div>';
+  $('fRetry').onclick=()=>{pageCache.delete(u);openReader(u)};
+  if(e.auth){
+    const b=D.createElement('button');b.className='btn pri';b.type='button';b.textContent=e.keyed?'Change Jina key':'Add a free Jina key';
+    const acts=$('aBody').querySelector('.acts');acts.prepend(b);$('fRetry').className='btn';
+    b.addEventListener('click',ev=>{ev.stopPropagation();openPop('keyPop',b);setTimeout(()=>$('keyIn').focus(),50)});
+  }
+  D.title='Couldn’t read · Verso';
+}
+async function openReader(u){
+  const my=++job;
+  closePops();
+  D.body.dataset.view='reader';$('home').hidden=true;$('reader').hidden=false;
+  scrollTo(0,0);$('rbar').classList.remove('hid');$('prog').style.width='0';
+  cur={u,src:null,eng:null};
+  const host=hostOf(u);
+  $('rHost').textContent=host;$('aKick').textContent=host;
+  setChip('Reading page…','busy');
+  const t=$('aTitle');t.className='';t.innerHTML='<span class="sk" style="width:90%"></span><span class="sk" style="width:55%"></span>';
+  note('');$('aBody').innerHTML=skeleton();$('aEnd').hidden=true;
+  $('mOrig').href=u;$('mGoog').href=googleUrl(u);$('eOrig').href=u;
+  syncSave();D.title='Reading… · Verso';
+  const slow=setTimeout(()=>{if(my===job&&!pageCache.has(u))setChip('Still reading… some sites are slow','busy')},7000);
+  let page=pageCache.get(u);
+  if(!page){
+    try{page=await fetchPage(u);pageCache.set(u,page)}
+    catch(e){clearTimeout(slow);if(my===job)showFail(u,e);return}
+  }
+  clearTimeout(slow);
+  if(my!==job)return;
+  const body=$('aBody');
+  body.innerHTML=md(page.content,page.url||u);
+  tidy(body,page.title);
+  if(norm(body.textContent).length<120&&!body.querySelector('img')){showFail(u,{empty:true});return}
+  t.textContent=page.title||host;t.className='leaf';
+  const mins=readMins(norm(t.textContent+' '+body.textContent));
+  let date='';if(page.published){const d=new Date(page.published);if(!isNaN(d))date=d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}
+  $('aKick').innerHTML=[host,mins+' min read',date].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('');
+  $('aEnd').hidden=false;$('aCredit').textContent='Text from '+host+', read by Jina Reader.';
+  D.title=(page.title||host)+' · Verso';
+  remember(u,{title:page.title||host,host},true);syncSave();
+  translateAll(my,null);
+}
+async function translateAll(my,forced){
+  const host=hostOf(cur.u),title=$('aTitle');
+  const sample=norm(title.textContent+' '+$('aBody').textContent).slice(0,2500);
+  setChip('Spotting the language…','busy');
+  const src=forced||await detectLang(sample,host);
+  if(my!==job)return;
+  cur.src=src;fillLangSel(src);remember(cur.u,{src});
+  if(src==='en'){setChip('Already in English','');$('aCredit').textContent='Text from '+host+', read by Jina Reader. It was already in English.';return}
+  setChip('Getting the translator ready…','busy');
+  const eng=await getEngine(src);
+  if(my!==job)return;
+  if(eng.kind==='tap'){
+    setChip(lname(src)+' → English','');
+    note('<b>One quick step</b>Chrome needs to download its '+esc(lname(src))+' translator once. It only takes a moment and works offline after that.<div class="acts"><button class="btn pri" id="nGet" type="button">Download and translate</button><button class="btn" id="nOnline" type="button">Use the online translator</button></div>');
+    $('nGet').onclick=()=>{note('');translateAll(++job,src)};
+    $('nOnline').onclick=()=>{engines[src]={kind:'mm',name:'MyMemory, a free online translator',conc:3,t:x=>myMemory(x,src)};note('');translateAll(++job,src)};
+    return;
+  }
+  cur.eng=eng;
+  const leaves=[title,...leafList($('aBody'))];
+  leaves.forEach(l=>l.classList.add('leaf','pending'));
+  let done=0,stop=false;
+  setChip('Translating 0 of '+leaves.length,'busy');
+  await runQueue(leaves,eng.conc,async el=>{
+    if(stop||my!==job)return;
+    try{await translateLeaf(el,src,eng)}catch(e){if(e&&e.quota)stop=true}
+    done++;if(my===job&&!stop)setChip('Translating '+done+' of '+leaves.length,'busy');
+  });
+  if(my!==job)return;
+  leaves.forEach(l=>l.classList.remove('pending'));
+  const tt=title.querySelector(':scope>.tx');
+  if(tt){const en=norm(tt.textContent);remember(cur.u,{title:en});D.title=en+' · Verso'}
+  $('aCredit').textContent='Text from '+host+', read by Jina Reader. Translated from '+lname(src)+' by '+eng.name+'.';
+  if(stop){
+    setChip(lname(src)+' → English · partly','bad');
+    note('<b>Today’s free translations are used up</b>The online translator has a small daily limit. Chrome or Edge on a computer translate with no limit. Until then, the rest of this page stays in '+esc(lname(src))+'.<div class="acts"><a class="btn" href="'+esc(googleUrl(cur.u))+'" target="_blank" rel="noopener noreferrer">Full page layout (Google) ↗</a></div>');
+    return;
+  }
+  setChip(lname(src)+' → English','');
+  if(!store.get('verso2.tip',false)&&prefs.view==='en'){store.set('verso2.tip',true);setTimeout(()=>{if(my===job)toast('Tip: tap any paragraph to see the original')},700)}
+}
+function fillLangSel(src){
+  const s=$('langSel'),entries=Object.entries(LANGS).sort((a,b)=>a[1].localeCompare(b[1]));
+  s.innerHTML=entries.map(([k,v])=>'<option value="'+k+'"'+(k===src?' selected':'')+'>'+v+'</option>').join('');
+}
+function syncSave(){
+  const it=cur&&lib.find(i=>i.u===cur.u),on=!!(it&&it.fav),b=$('rSave');
+  b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Remove from saved':'Save for later');
+}
+
+/* ---------- popovers ---------- */
+const POPS=['panel','menu','langPop','keyPop'];
+function closePops(){POPS.forEach(i=>$(i).hidden=true);D.querySelectorAll('[data-pop]').forEach(b=>b.setAttribute('aria-expanded','false'))}
+function openPop(id,btn){
+  const p=$(id),was=!p.hidden;closePops();if(was)return;
+  if(id==='langPop'&&!cur?.src)return;
+  p.hidden=false;btn.setAttribute('aria-expanded','true');
+  const r=btn.getBoundingClientRect(),w=p.offsetWidth;
+  let left=innerWidth<520?(innerWidth-w)/2:id==='langPop'?r.left+r.width/2-w/2:r.right-w;
+  p.style.left=Math.max(8,Math.min(innerWidth-w-8,left))+'px';p.style.top=(r.bottom+8)+'px';
+}
+D.querySelectorAll('[data-pop]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openPop(b.dataset.pop,b)}));
+D.addEventListener('click',e=>{if(!e.target.closest('.pop'))closePops()});
+
+/* ---------- Jina key ---------- */
+const KEYK='verso2.jina';
+function getKey(){return store.get(KEYK,'')||''}
+function syncKey(){
+  const k=getKey();$('keyIn').value='';
+  $('keyIn').placeholder=k?'Key saved (ends in '+k.slice(-4)+')':'Paste your key';
+  $('keyDel').hidden=!k;
+}
+$('keyForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('keyIn').value.trim();
+  if(!v){$('keyIn').focus();return}
+  store.set(KEYK,v);syncKey();closePops();toast('Key saved on this device');
+  if(cur&&D.body.dataset.view==='reader'&&!cur.src){pageCache.delete(cur.u);openReader(cur.u)}
+});
+$('keyDel').addEventListener('click',()=>{try{localStorage.removeItem(KEYK)}catch(e){}syncKey();closePops();toast('Key removed')});
+$('keyPop').addEventListener('click',e=>e.stopPropagation());
+$('mKey').addEventListener('click',e=>{e.stopPropagation();openPop('keyPop',$('rMore'));setTimeout(()=>$('keyIn').focus(),50)});
+syncKey();
+
+/* ---------- navigation ---------- */
+function go(u){history.pushState({v:1},'','?url='+encodeURIComponent(u));openReader(u)}
+function showHome(){
+  job++;closePops();cur=null;
+  D.body.dataset.view='home';$('reader').hidden=true;$('home').hidden=false;$('prog').style.width='0';
+  D.title='Verso · read the world in English';renderLib();
+  setTimeout(()=>D.body.classList.add('seen'),1600);
+}
+function goHome(){if(history.state&&history.state.v)history.back();else{history.pushState({v:1},'',location.pathname);showHome()}}
+function route(){
+  const q=new URLSearchParams(location.search).get('url');
+  if(q){const r=parseInput(q);if(r.u)return openReader(r.u)}
+  showHome();
+}
+addEventListener('popstate',route);
+try{history.scrollRestoration='manual'}catch(e){}
+
+/* ---------- events: home ---------- */
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const r=parseInput($('url').value);
+  if(r.e){$('err').textContent=r.e;$('form').classList.add('bad');$('url').focus();return}
+  $('err').textContent='';$('form').classList.remove('bad');$('url').value='';go(r.u);
+});
+$('url').addEventListener('input',()=>{$('err').textContent='';$('form').classList.remove('bad')});
+$('try').addEventListener('click',e=>{const a=e.target.closest('a[data-u]');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();go(a.dataset.u)}});
+$('themeBtn').addEventListener('click',()=>setPref('theme',isDark()?'light':'dark'));
+$('brand').addEventListener('click',e=>{e.preventDefault();if(D.body.dataset.view!=='home')goHome()});
+D.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;showAll=false;renderLib()}});
+$('more').addEventListener('click',()=>{showAll=!showAll;renderLib()});
+$('clear').addEventListener('click',()=>{
+  const b=$('clear');
+  if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Tap again to clear (saved stay)';clearTimeout(b.t);b.t=setTimeout(()=>{b.classList.remove('armed');b.textContent='Clear'},3500);return}
+  clearTimeout(b.t);b.classList.remove('armed');b.textContent='Clear';lib=lib.filter(i=>i.fav);saveLib();renderLib();
+});
+$('list').addEventListener('click',e=>{
+  const li=e.target.closest('li');if(!li)return;
+  const it=lib.find(i=>i.u===li.dataset.u);if(!it)return;
+  if(e.target.closest('.star')){it.fav=!it.fav;saveLib();renderLib();return}
+  if(e.target.closest('.del')){lib=lib.filter(i=>i!==it);saveLib();renderLib();return}
+  if(e.target.closest('.row')&&!e.metaKey&&!e.ctrlKey){e.preventDefault();go(it.u)}
+});
+
+/* ---------- events: reader ---------- */
+$('back').addEventListener('click',goHome);
+$('eHome').addEventListener('click',()=>{goHome();setTimeout(()=>$('url').focus(),60)});
+$('rSave').addEventListener('click',()=>{
+  if(!cur)return;const it=remember(cur.u,{});it.fav=!it.fav;saveLib();syncSave();
+  toast(it.fav?'Saved for later':'Removed from saved');
+});
+$('mCopy').addEventListener('click',async()=>{closePops();toast(await copyText(location.href)?'Link copied':'Couldn’t copy the link')});
+D.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>setTimeout(closePops,50)));
+$('panel').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const seg=b.closest('.seg');
+  if(seg)setPref(seg.dataset.k,b.dataset.v);
+  else if(b.dataset.d)setPref('size',Math.max(14,Math.min(28,prefs.size+Number(b.dataset.d))));
+});
+$('langSel').addEventListener('change',()=>{
+  if(!cur)return;const src=$('langSel').value;closePops();
+  resetLeaves();note('');translateAll(++job,src);
+});
+$('art').addEventListener('click',e=>{
+  const a=e.target.closest('a[data-h]');
+  if(a){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();go(a.dataset.h);return}
+  if(prefs.view!=='en'||e.target.closest('a,button'))return;
+  const sel=getSelection();if(sel&&!sel.isCollapsed)return;
+  const l=e.target.closest('.leaf.done');if(l)l.classList.toggle('peek');
+});
+$('aBody').addEventListener('error',e=>{if(e.target.tagName==='IMG'){const f=e.target.closest('figure');(f||e.target).remove()}},true);
+let lastY=0;
+addEventListener('scroll',()=>{
+  if(D.body.dataset.view!=='reader')return;
+  const y=scrollY,h=root.scrollHeight-innerHeight;
+  $('prog').style.width=(h>0?Math.min(100,y/h*100):0)+'%';
+  if(POPS.every(i=>$(i).hidden)){if(y>lastY+8&&y>140)$('rbar').classList.add('hid');else if(y<lastY-8||y<60)$('rbar').classList.remove('hid')}
+  lastY=y;
+},{passive:true});
+const VIEWS={en:'Showing English',both:'Showing both languages',orig:'Showing the original'};
+D.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(POPS.some(i=>!$(i).hidden)){closePops();return}if(D.body.dataset.view==='reader')goHome();return}
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(D.body.dataset.view==='home'){if(e.key==='/'){e.preventDefault();$('url').focus()}return}
+  const k=e.key.toLowerCase();
+  if(k==='o'){const o=['en','both','orig'];setPref('view',o[(o.indexOf(prefs.view)+1)%3]);toast(VIEWS[prefs.view])}
+  else if(k==='+'||k==='=')setPref('size',Math.min(28,prefs.size+1));
+  else if(k==='-'||k==='_')setPref('size',Math.max(14,prefs.size-1));
+  else if(k==='s')$('rSave').click();
+});
+
+/* ---------- start ---------- */
+if(!self.Translator)$('warn').hidden=false;
+applyPrefs();
+route();
+}
+</script>
+</body>
+</html>
